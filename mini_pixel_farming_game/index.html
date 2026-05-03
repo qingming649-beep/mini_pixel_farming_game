@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>像素农场经营</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1 class="game-title">🌾 像素农场经营 🌾</h1>
+        </header>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-icon">💰</span>
+                <span class="status-label">金币:</span>
+                <span id="gold" class="status-value">100</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">🌱</span>
+                <span class="status-label">种子:</span>
+                <span id="seeds" class="status-value">5</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">💧</span>
+                <span class="status-label">水:</span>
+                <span id="water" class="status-value">10</span>
+            </div>
+        </div>
+
+        <div class="game-content">
+            <div class="farm-container">
+                <div id="farm" class="farm">
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <div class="tools-section">
+                    <h2>🔧 工具栏</h2>
+                    <div class="tool-buttons">
+                        <button id="tool-hoe" class="tool-btn active" data-tool="hoe">
+                            <span class="tool-icon">⛏️</span>
+                            <span class="tool-name">翻地</span>
+                        </button>
+                        <button id="tool-seed" class="tool-btn" data-tool="seed">
+                            <span class="tool-icon">🌱</span>
+                            <span class="tool-name">播种</span>
+                        </button>
+                        <button id="tool-water" class="tool-btn" data-tool="water">
+                            <span class="tool-icon">💧</span>
+                            <span class="tool-name">浇水</span>
+                        </button>
+                        <button id="tool-harvest" class="tool-btn" data-tool="harvest">
+                            <span class="tool-icon">✂️</span>
+                            <span class="tool-name">收获</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="shop-section">
+                    <h2>🏪 商店</h2>
+                    <div class="shop-items">
+                        <div class="shop-item">
+                            <span class="shop-icon">🌱</span>
+                            <span class="shop-name">种子</span>
+                            <span class="shop-price">💰 20</span>
+                            <button id="buy-seed" class="shop-btn">购买</button>
+                        </div>
+                        <div class="shop-item">
+                            <span class="shop-icon">💧</span>
+                            <span class="shop-name">水</span>
+                            <span class="shop-price">💰 10</span>
+                            <button id="buy-water" class="shop-btn">购买</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h2>📋 游戏说明</h2>
+                    <div class="info-content">
+                        <p>1. 选择"翻地"工具，点击空地翻地</p>
+                        <p>2. 选择"播种"工具，点击翻好的地播种</p>
+                        <p>3. 选择"浇水"工具，点击种子浇水</p>
+                        <p>4. 等待作物成熟（每个阶段需要5秒）</p>
+                        <p>5. 选择"收获"工具，收获成熟的作物获取金币</p>
+                        <p>6. 用金币在商店购买种子和水</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="message" class="message"></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

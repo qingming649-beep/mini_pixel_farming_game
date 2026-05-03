@@ -1,0 +1,320 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    image-rendering: pixelated;
+}
+
+.game-container {
+    background: #1a1a2e;
+    border: 4px solid #e94560;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+    max-width: 1200px;
+    width: 100%;
+}
+
+.game-header {
+    background: linear-gradient(90deg, #e94560, #ff6b6b);
+    padding: 15px;
+    text-align: center;
+    border-bottom: 4px solid #e94560;
+}
+
+.game-title {
+    color: #fff;
+    font-size: 28px;
+    text-shadow: 3px 3px 0 #1a1a2e;
+    letter-spacing: 2px;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: #16213e;
+    border-bottom: 4px solid #e94560;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: #0f3460;
+    border: 3px solid #e94560;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.status-icon {
+    font-size: 24px;
+}
+
+.status-value {
+    color: #ffd700;
+    font-size: 20px;
+}
+
+.game-content {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.farm-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.farm {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 8px;
+    padding: 20px;
+    background: #0f3460;
+    border: 4px solid #e94560;
+    border-radius: 12px;
+}
+
+.plot {
+    width: 100px;
+    height: 100px;
+    background: #8B4513;
+    border: 4px solid #654321;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    font-size: 48px;
+}
+
+.plot:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.plot.hoed {
+    background: #a0522d;
+    border-color: #8b4513;
+}
+
+.plot.seeded {
+    background: #a0522d;
+    border-color: #8b4513;
+}
+
+.plot.watered {
+    background: #4a7c2c;
+    border-color: #3d6a24;
+}
+
+.plot.growing {
+    background: #4a7c2c;
+    border-color: #3d6a24;
+}
+
+.plot.ready {
+    background: #4a7c2c;
+    border-color: #3d6a24;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 5px #ffd700; }
+    50% { box-shadow: 0 0 20px #ffd700; }
+}
+
+.growth-stage {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    font-size: 12px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.side-panel {
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tools-section, .shop-section, .info-section {
+    background: #0f3460;
+    border: 4px solid #e94560;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.tools-section h2, .shop-section h2, .info-section h2 {
+    color: #ffd700;
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: 2px 2px 0 #1a1a2e;
+}
+
+.tool-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.tool-btn {
+    background: #16213e;
+    border: 3px solid #e94560;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+    color: #fff;
+}
+
+.tool-btn:hover {
+    background: #e94560;
+    transform: translateY(-2px);
+}
+
+.tool-btn.active {
+    background: #e94560;
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.7);
+}
+
+.tool-icon {
+    font-size: 32px;
+}
+
+.tool-name {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.shop-items {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.shop-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #16213e;
+    border: 2px solid #e94560;
+    border-radius: 8px;
+}
+
+.shop-icon {
+    font-size: 28px;
+}
+
+.shop-name {
+    flex: 1;
+    color: #fff;
+    font-weight: bold;
+}
+
+.shop-price {
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.shop-btn {
+    background: #e94560;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.shop-btn:hover {
+    background: #ff6b6b;
+    transform: scale(1.05);
+}
+
+.info-content {
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.info-content p {
+    margin-bottom: 8px;
+    padding-left: 10px;
+    border-left: 3px solid #e94560;
+}
+
+.message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a2e;
+    border: 3px solid #e94560;
+    border-radius: 8px;
+    padding: 15px 30px;
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 16px;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.message.show {
+    opacity: 1;
+}
+
+@media (max-width: 900px) {
+    .game-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .side-panel {
+        width: 100%;
+    }
+
+    .status-bar {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .plot {
+        width: 80px;
+        height: 80px;
+        font-size: 36px;
+    }
+}
